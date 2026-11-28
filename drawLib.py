@@ -54,9 +54,9 @@ class circleInfo(colorInfo):
     @classmethod
     def getFromInput(cls):
         newCircle = cls()
-        newCircle.x = int(input("- Left edge position: "))
-        newCircle.y = int(input("- Top edge position: "))
-        newCircle.radius = int(input("- Side length: "))
+        newCircle.x = int(input("- Center X coord: "))
+        newCircle.y = int(input("- Center Y coord: "))
+        newCircle.radius = int(input("- Radius: "))
         newCircle.fill = input("- Fill color: ")
         newCircle.stroke = input("- Stroke color: ")
         return newCircle
@@ -72,10 +72,8 @@ def drawSquare(PDwg: Drawing,
     See https://svgwrite.readthedocs.io/en/latest/classes/shapes.html#rect
     """
     PDwg.add(Rect(
-        x=left,
-        y=top,
-        width=sideLength,
-        height=sideLength,
+        insert=(left, top),
+        size=(sideLength, sideLength),
         fill=color,
         stroke=strokeColor))
     return None
@@ -91,8 +89,7 @@ def drawCircle(PDwg: Drawing,
     See https://svgwrite.readthedocs.io/en/latest/classes/shapes.html#circle
     """
     PDwg.add(Circle(
-        cx=centerX,
-        cy=centerY,
+        center=(centerX, centerY),
         r=radius,
         fill=color,
         stroke=stroke))

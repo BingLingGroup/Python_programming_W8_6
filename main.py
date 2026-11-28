@@ -21,8 +21,10 @@ def main() -> None:
     print("Program starting.")
     dwg = svgwrite.Drawing()
     while True:
+        showOptions()
         choice = inputChoice.process_input(min=0, max=3)
         if choice == 1:
+            print("Insert square")
             newSquare = squareInfo.getFromInput()
             drawSquare(
                 PDwg=dwg,
@@ -32,6 +34,7 @@ def main() -> None:
                 color=newSquare.fill,
                 strokeColor=newSquare.stroke)
         elif choice == 2:
+            print("Insert circle")
             newCircle = circleInfo.getFromInput()
             drawCircle(
                 PDwg=dwg,
@@ -51,9 +54,12 @@ def main() -> None:
                 print("Vector saved successfully!")
             else:
                 print("Saving cancelled.")
+        elif choice != 0:
+            print("Unknown option.")
         else:
-            print("Exiting program.")
+            print("Exiting program.\n")
             break
+        print()
     print("Program ending.")
     return None
 
